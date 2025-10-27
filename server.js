@@ -27,6 +27,15 @@ app.use('/api/books', bookRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
 
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend', 'index.html'));
+});
+
+app.use(notFound);
+app.use(errorHandler);
+
+
 // Routes for testing purposes
 // app.get('/', (req, res) => {
 //   res.status(200).send('API is running...');
@@ -68,14 +77,6 @@ app.use('/api/admin', adminRoutes);
 //   res.send('Delete user route is working').status(200);
 // });
 
-
-
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend', 'index.html'));
-});
-
-app.use(notFound);
-app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
